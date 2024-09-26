@@ -1333,6 +1333,7 @@ function highlightActions(player) {
 }
 
 function endTurnHandler() {
+  console.log("hi");
   if (activePlayer != inTurnPlayer) {
     return;
   }
@@ -1367,6 +1368,7 @@ Gold gems can only be returned if if you took them this turn by clicking the "Re
     logMessage += ` - and returned ${negativeGemColor.length} gems: ${negativeGemColor.join(", ")}`;
   }
   round = parseInt(gameData.save_id.toString().slice(0, -2));
+  console.log(String(gameData.save_id.toString().slice(0, -2)).padStart(2, "0"));
   gameInfo.log[`round_${round}`][activePlayer].message = logMessage;
   logMessage = "";
   if (nobleClaimed == 1) gameInfo.log[`round_${round}`][activePlayer].noble = ` took a noble and gained 3 points`;
